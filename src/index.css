@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/* ==========================================
+   CUSTOM KEYFRAME ANIMATIONS
+   ========================================== */
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(20,184,166,0.4),0 0 40px rgba(20,184,166,0.2); transform: scale(1); }
+  50%       { box-shadow: 0 0 40px rgba(20,184,166,0.9),0 0 80px rgba(20,184,166,0.5); transform: scale(1.04); }
+}
+
+@keyframes float-up {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-80px) scale(1.4); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-6px); }
+  80%       { transform: translateX(6px); }
+}
+
+@keyframes bounce-in {
+  0%   { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.2); opacity: 1; }
+  80%  { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(110%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes slide-out-left {
+  from { transform: translateX(0);     opacity: 1; }
+  to   { transform: translateX(-110%); opacity: 0; }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes flame {
+  0%, 100% { transform: scaleY(1)    scaleX(1)    rotate(-2deg); }
+  25%       { transform: scaleY(1.1) scaleX(0.95) rotate(2deg); }
+  50%       { transform: scaleY(0.95) scaleX(1.05) rotate(-1deg); }
+  75%       { transform: scaleY(1.05) scaleX(0.98) rotate(1deg); }
+}
+
+@keyframes level-up-flash {
+  0%   { opacity: 0; transform: scale(0.5); }
+  30%  { opacity: 1; transform: scale(1.1); }
+  70%  { opacity: 1; transform: scale(1);   }
+  100% { opacity: 0; transform: scale(0.8); }
+}
+
+@keyframes combo-pop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  60%  { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+@keyframes timer-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes node-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(20,184,166,0.7); }
+  70%       { box-shadow: 0 0 0 14px rgba(20,184,166,0); }
+}
+
+@keyframes boss-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.7); transform: scale(1); }
+  50%       { box-shadow: 0 0 24px 8px rgba(239,68,68,0.3); transform: scale(1.06); }
+}
+
+@keyframes coin-fall {
+  0%   { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translateY(60px) rotate(360deg) scale(0); }
+}
+
+@keyframes score-tick {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================
+   ANIMATION UTILITY CLASSES
+   ========================================== */
+
+.animate-pulse-glow     { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-float-up       { animation: float-up 1.1s ease-out forwards; }
+.animate-shake          { animation: shake 0.45s ease-in-out; }
+.animate-bounce-in      { animation: bounce-in 0.5s cubic-bezier(0.36,0.07,0.19,0.97) forwards; }
+.animate-slide-in-right { animation: slide-in-right 0.35s ease-out; }
+.animate-slide-out-left { animation: slide-out-left 0.35s ease-in forwards; }
+.animate-slide-up       { animation: slide-up 0.4s ease-out; }
+.animate-flame          { animation: flame 1.4s ease-in-out infinite; }
+.animate-level-up-flash { animation: level-up-flash 2.5s ease-in-out forwards; }
+.animate-combo-pop      { animation: combo-pop 0.4s cubic-bezier(0.36,0.07,0.19,0.97) forwards; }
+.animate-timer-pulse    { animation: timer-pulse 0.8s ease-in-out infinite; }
+.animate-fadeIn         { animation: fadeIn 0.35s ease-out; }
+.animate-node-pulse     { animation: node-pulse 2s ease-in-out infinite; }
+.animate-boss-pulse     { animation: boss-pulse 1.5s ease-in-out infinite; }
+.animate-coin-fall      { animation: coin-fall 0.9s ease-in forwards; }
+
+/* ==========================================
+   BASE STYLES
+   ========================================== */
+
+*, *::before, *::after {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #0F1B2D;
+  color: #F8FAFC;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+#root {
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  position: relative;
+  overflow-x: hidden;
+  background-color: #0F1B2D;
+}
+
+/* ==========================================
+   COMPONENT CLASSES
+   ========================================== */
+
+.glass-card {
+  background: rgba(30,41,59,0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.xp-bar-fill {
+  background: linear-gradient(90deg, #14B8A6, #0EA5E9);
+  transition: width 0.9s cubic-bezier(0.4,0,0.2,1);
+  height: 100%;
+  border-radius: 999px;
+}
+
+.timer-bar-green  { background: linear-gradient(90deg, #10B981, #14B8A6); }
+.timer-bar-yellow { background: linear-gradient(90deg, #F59E0B, #FBBF24); }
+.timer-bar-red    { background: linear-gradient(90deg, #EF4444, #DC2626); }
+
+.gradient-text {
+  background: linear-gradient(135deg, #14B8A6, #0EA5E9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-orange {
+  background: linear-gradient(135deg, #F97316, #FBBF24);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.option-btn {
+  transition: all 0.15s ease;
+  border: 2px solid rgba(255,255,255,0.1);
+  background: rgba(30,41,59,0.7);
+  text-align: left;
+}
+.option-btn:active:not(:disabled) { transform: scale(0.97); }
+.option-btn.correct  { border-color: #10B981 !important; background: rgba(16,185,129,0.2) !important; }
+.option-btn.wrong    { border-color: #EF4444 !important; background: rgba(239,68,68,0.15) !important; }
+.option-btn.selected { border-color: #14B8A6; background: rgba(20,184,166,0.12); }
+.option-btn:disabled { cursor: default; }
+
+.floating-xp {
+  position: fixed;
+  pointer-events: none;
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: #14B8A6;
+  text-shadow: 0 0 12px rgba(20,184,166,0.9);
+  z-index: 200;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(20,184,166,0.35); border-radius: 2px; }
